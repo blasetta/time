@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-color: #F2F5F3;
+  --surface-color: #FFFFFF;
+  --primary-color: #7D9E8F;
+  --secondary-color: #E6C7A8;
+  --text-main: #2C3E35;
+  --text-muted: #6B7C73;
+  --shadow-soft: 0 10px 40px -10px rgba(44, 62, 53, 0.05);
+  --shadow-hover: 0 20px 50px -10px rgba(44, 62, 53, 0.1);
+  --radius-lg: 32px;
+  --radius-md: 16px;
+  --radius-full: 9999px;
+  --transition-smooth: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  background-image: url('/src/assets/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  /* Light overlay to blend */
+  backdrop-filter: blur(3px);
+  /* Slight blur for depth */
+  z-index: -1;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Utility classes for animations */
+@keyframes breathe {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.breathe-anim {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signature {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  color: crimson;
+  font-style: italic;
+  font-size: 0.8rem;
+  font-weight: 500;
+  z-index: 100;
+  font-family: 'Outfit', sans-serif;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+}
